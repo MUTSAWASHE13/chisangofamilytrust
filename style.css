@@ -67,6 +67,7 @@ table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 5
 th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--line); }
 th { color: var(--ink-soft); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.02em; }
 .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; color: white; text-transform: uppercase; display: inline-block; }
+.bg-sysadmin { background-color: var(--ink); } /* System Admin Badge */
 .bg-admin { background-color: var(--moyo); }
 .bg-member { background-color: var(--balance-blue); }
 .bg-pending { background-color: var(--pending-amber); }
@@ -87,22 +88,17 @@ th { color: var(--ink-soft); font-weight: 600; text-transform: uppercase; font-s
 .feed-item h4 { margin: 0 0 5px 0; font-size: 1.1rem; }
 .feed-meta { font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 5px; }
 
-/* =========================================================
-   MOBILE RESPONSIVENESS OVERRIDES
-   ========================================================= */
+/* Mobile Optimization */
 @media screen and (max-width: 768px) {
   header { flex-direction: column; text-align: center; padding: 1rem; }
   .user-controls { justify-content: center; width: 100%; margin-top: 10px; }
   #subnav { padding: 0 1rem; }
   .container { padding: 0 1rem; margin: 1rem auto; }
-  
   .dashboard-grid { grid-template-columns: 1fr; gap: 1rem; }
   .card[style*="grid-column"] { grid-column: span 1 !important; }
   .card { padding: 1.2rem; }
-  
   .splash-title { font-size: 2rem; }
   .grand-total-box h2 { font-size: 2rem; }
-  
   th, td { padding: 10px 8px; font-size: 0.85rem; }
   .btn-small { padding: 8px; font-size: 0.8rem; width: 100%; display: block; text-align: center; margin-top: 5px; }
 }
