@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isAdmin() {
+      let r = get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+      return request.auth != null && (r == 'Admin' || r == 'admin' || r == 'System Admin');
+    }
+    
+    function isSysAdmin() {
+      let r = get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+      return request.auth != null && r == 'System Admin';
+    }
+
+    match /users/{userId} {
+      allow read: if true; 
+      allow create: if request.auth != null && request.auth.uid == userId; 
+      allow update: if isAdmin(); // Regular admins can approve users
+      allow delete: if isSysAdmin(); // ONLY System Admin can delete users
+    }
+
+    match /transactions/{document=**} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin(); 
+    }
+    
+    match /reports/{document=**} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin(); 
+    }
+    
+    match /notices/{document=**} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin(); 
+    }
+    
+    match /events/{document=**} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin(); 
+    }
+  }
+}

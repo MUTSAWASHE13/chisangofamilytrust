@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chisango Trust | Moyo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237A1F2E' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="splash-overlay">
+    <svg class="splash-heart" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+    </svg>
+    <h2 class="splash-title">Welcome MuRozvi</h2>
+    <p class="splash-sub">The home of Dhewa Bvumavaranda &mdash; Chisango Family Trust</p>
+  </div>
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
+      <div><h1>Chisango Trust</h1><span class="brand-tagline">MUROZVI MUKURU</span></div>
+    </div>
+    <div id="account-area" class="user-controls hidden">
+      <strong><span id="current-user-name"></span></strong>
+      <span id="current-user-badge"></span>
+      <button id="logout-btn" class="btn btn-danger btn-small">Logout</button>
+    </div>
+  </header>
+
+  <nav id="subnav" class="hidden">
+    <button type="button" id="tab-dashboard-btn" class="tab-btn active">Trust Dashboard</button>
+    <button type="button" id="tab-admin-btn" class="tab-btn hidden">Admin Panel</button>
+  </nav>
+
+  <div class="container">
+
+    <div id="auth-container" style="max-width: 450px; margin: 40px auto;">
+      <div id="login-section" class="card">
+        <span class="eyebrow">Sign In</span>
+        <h2 style="margin-bottom: 20px;">Family Login</h2>
+        <form id="login-form">
+          <input type="text" id="login-identifier" placeholder="Username OR Email" required>
+          <input type="password" id="login-password" placeholder="Password" required>
+          <button type="submit" class="btn">Access Portal</button>
+          <p id="login-msg"></p>
+        </form>
+        <p style="text-align: center; margin-top: 15px; font-size: 0.9rem;">
+          New member? <a href="#" id="show-register-btn">Request an account</a>
+        </p>
+      </div>
+
+      <div id="register-section" class="card hidden">
+        <span class="eyebrow">Join the Trust</span>
+        <h2 style="margin-bottom: 20px;">Request Account</h2>
+        <form id="register-form">
+          <input type="text" id="register-name" placeholder="Your Real Full Name" required>
+          <input type="email" id="register-email" placeholder="Email Address" required>
+          <input type="text" id="register-username" placeholder="Create a Username" required>
+          <input type="password" id="register-password" placeholder="Create Password (min 6 chars)" required>
+          <button type="submit" class="btn">Submit Request</button>
+          <p id="register-msg"></p>
+        </form>
+        <p style="text-align: center; margin-top: 15px; font-size: 0.9rem;">
+          Already requested? <a href="#" id="show-login-btn">Back to Login</a>
+        </p>
+      </div>
+
+      <div id="pending-section" class="card hidden" style="text-align: center;">
+        <span class="eyebrow">Hold On</span>
+        <h2 id="pending-title" style="margin-bottom: 15px;">Awaiting Approval</h2>
+        <p id="pending-desc">Your account has been created successfully. A Trustee must approve your access before you can view the family data.</p>
+        <button id="pending-logout-btn" class="btn btn-danger" style="margin-top: 15px;">Logout</button>
+      </div>
+    </div>
+
+    <div id="dashboard-view" class="hidden">
+      <div class="dashboard-grid">
+        <div class="card" style="grid-column: span 2;">
+          <span class="eyebrow">Trust Financials</span>
+          <h3>Fund Balances & Totals</h3>
+          <button id="reveal-fin-btn" class="reveal-btn">🔒 Click to Reveal Secure Financial Data</button>
+          
+          <div id="financial-data" class="hidden" style="margin-top: 20px;">
+            <div class="pots-grid">
+              <div class="pot-box">
+                <h4>Emergency Fund</h4>
+                <div class="pot-stat"><span>In:</span> <strong class="text-green" id="em-in">$0</strong></div>
+                <div class="pot-stat"><span>Out:</span> <strong class="text-red" id="em-out">$0</strong></div>
+                <div class="pot-stat" style="border:none; margin-top:10px;"><span>Balance:</span> <strong class="text-blue" id="em-bal">$0</strong></div>
+              </div>
+              <div class="pot-box">
+                <h4>Education Fund</h4>
+                <div class="pot-stat"><span>In:</span> <strong class="text-green" id="ed-in">$0</strong></div>
+                <div class="pot-stat"><span>Out:</span> <strong class="text-red" id="ed-out">$0</strong></div>
+                <div class="pot-stat" style="border:none; margin-top:10px;"><span>Balance:</span> <strong class="text-blue" id="ed-bal">$0</strong></div>
+              </div>
+              <div class="pot-box">
+                <h4>Investment Fund</h4>
+                <div class="pot-stat"><span>In:</span> <strong class="text-green" id="inv-in">$0</strong></div>
+                <div class="pot-stat"><span>Out:</span> <strong class="text-red" id="inv-out">$0</strong></div>
+                <div class="pot-stat" style="border:none; margin-top:10px;"><span>Balance:</span> <strong class="text-blue" id="inv-bal">$0</strong></div>
+              </div>
+            </div>
+            <div class="grand-total-box">
+              <h4>Grand Trust Balance</h4>
+              <h2 id="grand-bal">$0.00</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <span class="eyebrow">Communication</span>
+          <h3>Family Notices</h3>
+          <div id="notices-list"></div>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Directory</span>
+          <h3>Trust Directory</h3>
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Name</th><th>Role</th></tr></thead>
+              <tbody id="directory-list"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid" style="grid-template-columns: 1fr;">
+        <div class="card">
+          <span class="eyebrow">Downloads</span>
+          <h3>Official Reports & Documents</h3>
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Date</th><th>Document Title</th><th>Type</th><th>Action</th></tr></thead>
+              <tbody id="reports-list"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Transparency</span>
+          <h3>Master Ledger</h3>
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Date</th><th>Member / Details</th><th>Fund</th><th>Amount</th><th>Audit Trail</th><th>Action</th></tr></thead>
+              <tbody id="ledger-list"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin-view" class="hidden">
+      
+      <div id="sysadmin-section" class="dashboard-grid hidden" style="grid-template-columns: 1fr; margin-bottom: 2rem;">
+        <div class="card" style="border: 2px solid var(--moyo-deep); background: #FFF9F9;">
+          <span class="eyebrow" style="color: var(--moyo-deep);">System Admin Controls</span>
+          <h3>Manage All Trust Members</h3>
+          <p style="font-size: 0.85rem; margin-top: -5px; margin-bottom: 15px;">Promote users to Admin, block access, or permanently delete accounts.</p>
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Name / Username</th><th>Role / Status</th><th>System Actions</th></tr></thead>
+              <tbody id="sysadmin-users-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <span class="eyebrow">Onboarding</span>
+          <h3>Pending Member Requests</h3>
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Name / Username</th><th>Action</th></tr></thead>
+              <tbody id="admin-pending-users"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Ledger Entry</span>
+          <h3>Record Transaction</h3>
+          <form id="tx-form">
+            <input type="text" id="tx-member" placeholder="Member Name" required>
+            <select id="tx-fund" required>
+              <option value="Emergency">Emergency Fund</option>
+              <option value="Education">Education Fund</option>
+              <option value="Investment">Investment Fund</option>
+            </select>
+            <input type="number" id="tx-amount" placeholder="Amount (US$)" required>
+            <select id="tx-type" required>
+              <option value="Deposit">Deposit</option>
+              <option value="Withdrawal">Withdrawal</option>
+            </select>
+            <input type="date" id="tx-date" required>
+            <input type="text" id="tx-ref" placeholder="Reference Number (Optional)">
+            <label style="font-size: 0.85rem; font-weight: bold; margin-bottom: -8px; color: var(--moyo);">Document Link (Optional)</label>
+            <input type="url" id="tx-link" placeholder="Paste link here">
+            <button type="submit" class="btn">Save to Ledger</button>
+            <p id="tx-msg"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <span class="eyebrow">Communication</span>
+          <h3>Post Announcement</h3>
+          <form id="notice-form">
+            <input type="text" id="notice-title" placeholder="Announcement Title" required>
+            <textarea id="notice-body" rows="4" placeholder="Message content..." required></textarea>
+            <button type="submit" class="btn">Post Notice</button>
+            <p id="notice-msg"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Vault Entry</span>
+          <h3>Link Official Report / Document</h3>
+          <form id="report-form">
+            <input type="text" id="report-title" placeholder="e.g. Q1 Finance Report" required>
+            <select id="report-type" required>
+              <option value="Financial">Financial</option>
+              <option value="Meeting Minutes">Meeting Minutes</option>
+              <option value="Legal/Constitution">Legal/Constitution</option>
+            </select>
+            <label style="font-size: 0.85rem; font-weight: bold; margin-bottom: -8px; color: var(--moyo);">Document Link</label>
+            <input type="url" id="report-link" placeholder="Paste URL here" required>
+            <button type="submit" class="btn">Save Report</button>
+            <p id="report-msg"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="dashboard-grid" style="grid-template-columns: 1fr;">
+        <div class="card">
+          <span class="eyebrow">Administration</span>
+          <h3>Manage & Delete Records</h3>
+          <p style="font-size: 0.85rem; color: var(--red-alert);">Warning: Deletions are permanent.</p>
+          <div class="table-responsive">
+            <table>
+              <thead><tr><th>Type</th><th>Title / Details</th><th>Date</th><th>Action</th></tr></thead>
+              <tbody id="admin-delete-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
